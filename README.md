@@ -26,6 +26,10 @@ changed behind your back, without running or sending anything.
 > GitHub issue. The report never contains secret values, so it is
 > safe to screenshot. Please never paste a secret value into an issue.
 
+## What it does, in one picture
+
+![toolledger steps: scan, cost, unused, snapshot, diff, check, card, and report, each with a small icon and plain description. Credentials are never fetched, printed, or stored.](assets/toolledger-operations.png)
+
 ## Your credentials stay yours
 
 toolledger will **never fetch, read out, print, store, or send your
