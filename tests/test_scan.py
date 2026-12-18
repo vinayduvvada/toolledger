@@ -65,12 +65,16 @@ class DiscoveryTests(ScanTestCase):
         )
         result = self.scan()
         clients = {server.client for server in result.servers}
-        self.assertEqual(
-            clients,
-            {"Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Windsurf"},
-        )
-        self.assertEqual(result.summary()["servers"], 6)
-        self.assertEqual(result.errors, [])
+        expected = {"Claude Code", "Claude Desktop", "Cursor", "VS Code", "Codex", "Windsurf"}
+        if sys.version_info < (3, 11):
+            expected.discard("Codex")
+        self.assertEqual(clients, expected)
+        self.assertEqual(result.summary()["servers"], len(expected))
+        if sys.version_info < (3, 11):
+            self.assertEqual(len(result.errors), 1)
+            self.assertIn("Python 3.11 or later", result.errors[0].error)
+        else:
+            self.assertEqual(result.errors, [])
         self.assertEqual(self.server(result, "files").endpoint, "mcp-files")
         self.assertEqual(self.server(result, "files").transport, "stdio")
         self.assertEqual(self.server(result, "cursor-srv").transport, "http")
