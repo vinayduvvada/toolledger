@@ -195,6 +195,8 @@ class ReportRenderTests(unittest.TestCase):
         html, _card = report_for([server()], {"files": [tool()]})
         self.assertNotIn("http://", html)
         self.assertNotIn("https://", html)
+        self.assertIn('data-tab="servers"', html)
+        self.assertIn('data-tab="all"', html)
         self.assertNotIn("<link", html)
         self.assertNotIn("src=", html.replace("data-search=", ""))
         self.assertIn("Content-Security-Policy", html)
@@ -360,6 +362,8 @@ class ExampleReportTests(unittest.TestCase):
         self.assertNotIn("planted transcript content", html)
         self.assertNotIn("http://", html)
         self.assertNotIn("https://", html)
+        self.assertIn('data-tab="servers"', html)
+        self.assertIn('data-tab="all"', html)
 
 
 if __name__ == "__main__":

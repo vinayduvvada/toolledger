@@ -1181,12 +1181,21 @@ footer {
   color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border);
   padding-top: 0.8rem; margin-top: 0.5rem;
 }
-nav.toc {
-  margin: 0 0 0.5rem; display: flex; gap: 0.9rem; flex-wrap: wrap;
-  font-size: 0.88rem;
+nav.tabs {
+  margin: 1rem 0 0; display: flex; gap: 0.25rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
 }
-nav.toc a { text-decoration: none; }
-nav.toc a:hover { text-decoration: underline; }
+nav.tabs button {
+  font: inherit; font-size: 0.92rem; cursor: pointer;
+  color: var(--muted); background: none; border: none;
+  border-bottom: 2px solid transparent; padding: 0.45rem 0.7rem;
+  margin-bottom: -1px;
+}
+nav.tabs button:hover { color: var(--text); }
+nav.tabs button[aria-selected="true"] {
+  color: var(--text); font-weight: 650; border-bottom-color: var(--accent);
+}
+body.tabs-on section[hidden] { display: none; }
 @media (max-width: 40rem) {
   main { padding: 1rem 0.8rem 2rem; }
   .hero-main { flex-direction: column; }
@@ -1199,12 +1208,31 @@ nav.toc a:hover { text-decoration: underline; }
 @media print {
   body { background: #ffffff; color: #000000; }
   section { break-inside: avoid; }
-  nav.toc, .tools-row { display: none; }
+  nav.tabs, .tools-row { display: none; }
+  section[hidden] { display: block !important; }
 }
 """
 
 _JS = """
 (function () {
+  var tabButtons = document.querySelectorAll("[data-tab]");
+  var sections = document.querySelectorAll("main section[id]");
+  function showTab(id) {
+    document.body.classList.add("tabs-on");
+    tabButtons.forEach(function (button) {
+      button.setAttribute("aria-selected", button.getAttribute("data-tab") === id ? "true" : "false");
+    });
+    sections.forEach(function (section) {
+      section.hidden = id !== "all" && section.id !== id && section.id !== "problems";
+    });
+    if (history.replaceState) { history.replaceState(null, "", "#" + id); }
+  }
+  tabButtons.forEach(function (button) {
+    button.addEventListener("click", function () { showTab(button.getAttribute("data-tab")); });
+  });
+  var initial = (location.hash || "").replace("#", "");
+  var known = ["all", "grade", "clients", "servers", "risk", "unused", "drift", "words"];
+  showTab(known.indexOf(initial) === -1 ? "grade" : initial);
   var filter = document.getElementById("server-filter");
   var servers = document.querySelectorAll("[data-search]");
   if (filter) {
@@ -1242,13 +1270,15 @@ def render_report_html(
     body = "".join(
         [
             _header(scan, card),
-            '<nav class="toc" aria-label="Report sections">'
-            '<a href="#grade">What to fix first</a>'
-            '<a href="#clients">Space by app</a>'
-            '<a href="#servers">Servers and tools</a>'
-            '<a href="#risk">Safety</a>'
-            '<a href="#unused">Maybe unused</a>'
-            '<a href="#drift">Changes</a><a href="#words">Words used</a></nav>',
+            '<nav class="tabs" role="tablist" aria-label="Report sections">'
+            '<button type="button" role="tab" data-tab="grade" aria-selected="true">What to fix first</button>'
+            '<button type="button" role="tab" data-tab="clients" aria-selected="false">Space by app</button>'
+            '<button type="button" role="tab" data-tab="servers" aria-selected="false">Servers and tools</button>'
+            '<button type="button" role="tab" data-tab="risk" aria-selected="false">Safety</button>'
+            '<button type="button" role="tab" data-tab="unused" aria-selected="false">Maybe unused</button>'
+            '<button type="button" role="tab" data-tab="drift" aria-selected="false">Changes</button>'
+            '<button type="button" role="tab" data-tab="words" aria-selected="false">Words used</button>'
+            '<button type="button" role="tab" data-tab="all" aria-selected="false">All on one page</button></nav>',
             _grade_section(card),
             _client_chart(card),
             _server_section(cost, card),
