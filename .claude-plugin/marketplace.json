@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "description": "MCP configuration ledger: tool drift detection, unused MCP server detection, and per-client context cost. Reads your configs, runs nothing, sends nothing."
+  },
+  "name": "toolledger",
+  "owner": {
+    "name": "Vinay",
+    "url": "https://github.com/vinayduvvada"
+  },
+  "plugins": [
+    {
+      "author": {
+        "name": "Vinay",
+        "url": "https://github.com/vinayduvvada"
+      },
+      "category": "developer-tools",
+      "description": "Audit your MCP setup: detect tool description and schema drift against a commit-safe lockfile, find unused MCP servers with no evidence of use, and compare catalogue versus effective turn-zero context cost across Claude Code, Claude Desktop, Cursor, VS Code, Codex, and Windsurf. Read-only by default, no telemetry.",
+      "homepage": "https://github.com/vinayduvvada/toolledger",
+      "keywords": [
+        "mcp",
+        "model-context-protocol",
+        "drift",
+        "lockfile",
+        "unused-servers",
+        "context-cost",
+        "config-audit"
+      ],
+      "license": "Apache-2.0",
+      "name": "toolledger",
+      "repository": "https://github.com/vinayduvvada/toolledger",
+      "source": "./",
+      "tags": [
+        "mcp",
+        "drift",
+        "audit",
+        "context-cost"
+      ]
+    }
+  ]
+}

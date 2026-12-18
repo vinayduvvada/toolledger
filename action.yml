@@ -1,0 +1,102 @@
+name: toolledger scorecard
+description: >-
+  MCP configuration ledger for pull requests. Runs toolledger check,
+  diff, and card, then posts or updates one scorecard comment with the
+  grade, cost per client, drift versus the lockfile, and gate results.
+author: toolledger
+branding:
+  icon: book-open
+  color: green
+inputs:
+  lockfile:
+    description: Path to the committed toolledger lockfile.
+    required: false
+    default: toolledger.lock.json
+  tools-file:
+    description: >-
+      Path to a JSON file with MCP tool definitions, used to price cost
+      and judge tool-level drift in CI.
+    required: false
+    default: ""
+  config-paths:
+    description: >-
+      MCP config files to scan, one path per line. Empty means default
+      discovery in the runner home and workspace.
+    required: false
+    default: ""
+  max-effective-tokens:
+    description: Fail if a client's effective turn-zero high estimate exceeds this.
+    required: false
+    default: ""
+  max-catalogue-tokens:
+    description: Fail if a client's catalogue high estimate exceeds this.
+    required: false
+    default: ""
+  max-growth-percent:
+    description: Fail if catalogue cost grew more than this percent versus the lockfile.
+    required: false
+    default: ""
+  fail-on-drift:
+    description: Fail the job on any drift versus the lockfile.
+    required: false
+    default: "true"
+  fail-on-plaintext-secrets:
+    description: Fail the job if a plaintext secret is flagged in a config file.
+    required: false
+    default: "true"
+  allow-unknown:
+    description: Report gates that cannot be evaluated as skipped instead of failing.
+    required: false
+    default: "false"
+  install-from:
+    description: >-
+      Where to install toolledger from: "pypi" once published, or
+      "source" to install from this action's own checkout, which works
+      before the first PyPI release.
+    required: false
+    default: pypi
+  toolledger-version:
+    description: Exact toolledger version to install from PyPI. Empty means latest.
+    required: false
+    default: ""
+  python-version:
+    description: Python version for the runner.
+    required: false
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install toolledger from PyPI
+      if: inputs.install-from == 'pypi'
+      shell: bash
+      env:
+        TOOLLEDGER_VERSION: ${{ inputs.toolledger-version }}
+      run: |
+        if [ -n "$TOOLLEDGER_VERSION" ]; then
+          pip install "toolledger==$TOOLLEDGER_VERSION"
+        else
+          pip install toolledger
+        fi
+    - name: Install toolledger from source
+      if: inputs.install-from == 'source'
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run scorecard
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        INPUT_LOCKFILE: ${{ inputs.lockfile }}
+        INPUT_TOOLS_FILE: ${{ inputs.tools-file }}
+        INPUT_CONFIG_PATHS: ${{ inputs.config-paths }}
+        INPUT_MAX_EFFECTIVE_TOKENS: ${{ inputs.max-effective-tokens }}
+        INPUT_MAX_CATALOGUE_TOKENS: ${{ inputs.max-catalogue-tokens }}
+        INPUT_MAX_GROWTH_PERCENT: ${{ inputs.max-growth-percent }}
+        INPUT_FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
+        INPUT_FAIL_ON_PLAINTEXT_SECRETS: ${{ inputs.fail-on-plaintext-secrets }}
+        INPUT_ALLOW_UNKNOWN: ${{ inputs.allow-unknown }}
+      run: python "${{ github.action_path }}/.github/scripts/pr_scorecard.py"
