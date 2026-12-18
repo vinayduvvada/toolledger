@@ -34,7 +34,8 @@
         "drift",
         "audit",
         "context-cost"
-      ]
+      ],
+      "version": "0.1.0"
     }
   ]
 }

@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from helpers import PLANTED_SECRET, write_json, write_text
 
+from toolledger import __version__
 from toolledger.cli import main
 
 
@@ -120,7 +121,7 @@ class CliTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as caught:
                 main(["--version"])
         self.assertEqual(caught.exception.code, 0)
-        self.assertIn("toolledger 0.1.0.dev0", stdout.getvalue())
+        self.assertIn(f"toolledger {__version__}", stdout.getvalue())
 
     def test_python_dash_m_entry_point(self):
         write_json(

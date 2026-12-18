@@ -6,7 +6,7 @@ toolledger is an MCP configuration ledger. See what your MCP setup
 actually costs in each client, which servers you never use, and what
 changed behind your back, without running or sending anything.
 
-> Status: early testing. All commands work today:
+> Status: first release. All commands work today:
 > `scan`, `cost`, `unused`, `snapshot`, `diff`, `check`, `card`, and
 > `report`, plus the pull request scorecard GitHub Action in this
 > repository.

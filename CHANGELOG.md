@@ -4,6 +4,12 @@ All notable changes to toolledger are recorded here. The format follows
 Keep a Changelog, and versions follow Semantic Versioning once the first
 release is published.
 
+## [0.1.0] - 2026-12-18
+
+First public release: scan, cost, unused, snapshot, diff, check,
+card, and report with per-operation tabs, plus skill and plugin
+packaging and the pull request scorecard GitHub Action.
+
 ## [Unreleased]
 
 ### Added
