@@ -1,4 +1,4 @@
-include README.md CHANGELOG.md LICENSE CONTRIBUTING.md SECURITY.md ROADMAP.md action.yml
+include README.md CHANGELOG.md LICENSE CONTRIBUTING.md SECURITY.md action.yml
 include .claude-plugin/plugin.json .claude-plugin/marketplace.json
 include .cursor-plugin/plugin.json
 recursive-include docs *.md
@@ -6,3 +6,5 @@ recursive-include skills *.md
 recursive-include .github *.yml *.md *.py
 recursive-include tests *.py
 recursive-include examples *.html
+prune docs/launch
+exclude docs/distribution.md docs/RELEASE.md

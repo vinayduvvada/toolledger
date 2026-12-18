@@ -150,6 +150,7 @@ class SkillTests(unittest.TestCase):
 
 
 class DistributionDocTests(unittest.TestCase):
+    @unittest.skipUnless(DISTRIBUTION.is_file(), "maintainer-only doc, not in public repo")
     def test_playbook_covers_surfaces_and_maintainer_actions(self):
         text = DISTRIBUTION.read_text(encoding="utf-8")
         for surface in (
