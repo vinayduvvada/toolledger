@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "toolledger"
-version = "0.1.0"
+version = "0.1.1"
 description = "An MCP configuration ledger: see what your MCP setup costs in each client, which servers you never use, and what changed, without running or sending anything."
 readme = "README.md"
 requires-python = ">=3.10"
