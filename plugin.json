@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "toolledger",
+  "description": "MCP configuration ledger: detect tool drift against a commit-safe lockfile, find unused MCP servers with no evidence of use, and see catalogue versus effective turn-zero context cost per client. Reads your configs, runs nothing, sends nothing.",
+  "version": "0.1.2",
+  "author": {
+    "name": "Vinay",
+    "url": "https://github.com/vinayduvvada"
+  },
+  "homepage": "https://github.com/vinayduvvada/toolledger",
+  "repository": "https://github.com/vinayduvvada/toolledger",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "drift",
+    "lockfile",
+    "unused-servers",
+    "context-cost",
+    "config-audit",
+    "copilot",
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "extensions": {
+    "com.github.awesome-copilot": {
+      "skills": ["./skills/toolledger/"]
+    }
+  }
+}

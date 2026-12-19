@@ -56,10 +56,10 @@ what will be installed, from where, and that it is a local CLI with no
 telemetry. Only after the user agrees, install a pinned version:
 
 ```bash
-pipx install "toolledger==0.1.1"
+pipx install "toolledger==0.1.2"
 ```
 
-Use the latest released version the user approves if 0.1.1 is not
+Use the latest released version the user approves if 0.1.2 is not
 current. If pipx is missing, explain the options and let the user
 choose; do not install pipx or Python for them without consent.
 

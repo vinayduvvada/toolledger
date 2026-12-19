@@ -4,13 +4,14 @@ All notable changes to toolledger are recorded here. The format follows
 Keep a Changelog, and versions follow Semantic Versioning once the first
 release is published.
 
-## [0.1.1] - 2026-12-19
+## [0.1.2] - 2026-12-19
 
 ### Changed
 
 - README full update: PyPI install in quick start, badges, why
   section with measured numbers, commands table.
 - Skill cleanup: published-on-PyPI wording, pinned install updated.
+- Root `plugin.json` Agent Plugins manifest for Copilot marketplace intake.
 
 ## [0.1.0] - 2026-12-18
 
