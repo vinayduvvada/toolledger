@@ -1,30 +1,69 @@
 # toolledger
 
+[![PyPI](https://img.shields.io/pypi/v/toolledger)](https://pypi.org/project/toolledger/)
+[![Python](https://img.shields.io/pypi/pyversions/toolledger)](https://pypi.org/project/toolledger/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **Reads your configs, runs nothing, sends nothing.**
 
 toolledger is an MCP configuration ledger. See what your MCP setup
 actually costs in each client, which servers you never use, and what
-changed behind your back, without running or sending anything.
+changed behind your back, without running or sending anything. It
+never fetches, reads out, prints, stores, or sends your credentials
+or auth tokens.
 
-> Status: first release. All commands work today:
-> `scan`, `cost`, `unused`, `snapshot`, `diff`, `check`, `card`, and
-> `report`, plus the pull request scorecard GitHub Action in this
-> repository.
-> Early testing: the package is not on PyPI yet. Install from GitHub:
->
-> ```bash
-> pipx install git+https://github.com/vinayduvvada/toolledger.git
-> toolledger scan
-> toolledger report --open
-> ```
->
-> No pipx? `pip install git+https://github.com/vinayduvvada/toolledger.git`
-> in a virtual environment, or run from a checkout (below).
->
-> Trying it early? Feedback is the point. Run `scan`, then
-> `report --open`, and share your grade and headline numbers in a
-> GitHub issue. The report never contains secret values, so it is
-> safe to screenshot. Please never paste a secret value into an issue.
+## Quick start
+
+```bash
+pipx install toolledger
+toolledger scan
+toolledger report --open
+```
+
+No pipx? `pip install toolledger` in a virtual environment, or run
+from a checkout (below). Requires Python 3.10 or later.
+
+`scan` lists every configured MCP server across Claude Code, Claude
+Desktop, Cursor, VS Code, Codex, and Windsurf, with risk flags.
+`report --open` writes one self-contained HTML page with your grade,
+per-client and per-server costs, safety flags with fixes, unused
+servers, and changes, in plain words with the technical terms beside
+them.
+
+## Why
+
+Every configured MCP tool definition is loaded into context, and a
+tool description can change silently between sessions. In one real
+setup with 4 servers and 34 tools, toolledger measured 4,806 to
+6,172 catalogue tokens, with a single tool costing 897 to 1,153
+tokens on its own. Most people have never seen these numbers for
+their own setup.
+
+toolledger gives you the ledger: catalogue cost versus effective
+turn-zero cost per client, servers with no evidence of use, and a
+secret-free lockfile whose per-tool description and schema hashes
+catch silent changes, the rug-pull pattern, before you trust them.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `scan` | Discover MCP configs across clients, list servers and risk flags |
+| `cost` | Token cost per server and tool, catalogue versus effective |
+| `unused` | Servers with no evidence of use in opt-in transcripts |
+| `snapshot` | Write a secret-free, commit-safe lockfile |
+| `diff` | Drift since the lockfile, grouped by severity |
+| `check` | CI gates for cost limits, growth, drift, plaintext secrets |
+| `card` | Graded score card with every deduction itemized |
+| `report` | Self-contained HTML report page, plain words first |
+
+All commands support `--json`. A pull request scorecard GitHub
+Action is included in this repository.
+
+Trying it? Feedback is the point. Run `scan`, then `report --open`,
+and share your grade and headline numbers in a GitHub issue. The
+report never contains secret values, so it is safe to screenshot.
+Please never paste a secret value into an issue.
 
 ## What it does, in one picture
 
@@ -204,6 +243,7 @@ Cursor
 Real setups are usually far larger; the gap between catalogue and
 effective turn-zero cost is the number to watch.
 
+
 ## What works today: `unused`
 
 `toolledger unused` reports which configured servers show evidence of
@@ -252,6 +292,7 @@ file and reports `unchanged`. Writes are atomic. Without tool data the
 snapshot is config-level only and says so plainly; `tools` is `null` in
 the lockfile, never an empty list pretending the server has no tools.
 The format is documented in [docs/lockfile.md](docs/lockfile.md).
+
 
 `toolledger diff` compares the current setup against the lockfile and
 reports drift grouped by severity: servers and tools added or removed,

@@ -63,11 +63,10 @@ Use the latest released version the user approves if 0.1.0 is not
 current. If pipx is missing, explain the options and let the user
 choose; do not install pipx or Python for them without consent.
 
-Maintainer note: toolledger is pre-release at the time this skill was
-written and may not be on PyPI yet. If the pinned install fails because
-the package is not published, stop and tell the user plainly. Do not
-fall back to installing from a random fork, a URL, or a shell script.
-Running from a local checkout the user provides is fine.
+toolledger is published on PyPI. If the pinned install fails, stop and
+tell the user plainly. Do not fall back to installing from a random
+fork, a URL, or a shell script. Running from a local checkout the user
+provides is fine.
 
 ## Step 2: scan, read-only
 
