@@ -111,8 +111,7 @@ class SkillTests(unittest.TestCase):
             "transcripts without explicit opt-in",
             "redact private paths",
             "never edit the user's mcp config files without explicit approval",
-            "pre-release",
-            "not be on pypi yet",
+            "published on pypi",
         ]
         for phrase in required:
             self.assertIn(phrase, lowered)
