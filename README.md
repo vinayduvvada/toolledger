@@ -3,6 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/toolledger)](https://pypi.org/project/toolledger/)
 [![Python](https://img.shields.io/pypi/pyversions/toolledger)](https://pypi.org/project/toolledger/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/vinayduvvada/toolledger?variant=verified)](https://m8ven.ai/mcp/vinayduvvada/toolledger?s=readme)
 
 **Reads your configs, runs nothing, sends nothing.**
 
